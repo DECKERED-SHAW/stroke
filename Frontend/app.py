@@ -50,7 +50,7 @@ def allowed_file(filename):
 # Home Page
 @app.route("/")
 def home():
-    return render_template("home.html")
+    return render_template("Home.html")
 
 
 # Signup
