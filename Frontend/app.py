@@ -16,7 +16,7 @@ BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 
 # Load CNN Model from the same folder as app.py
 MODEL_PATH = os.path.join(BASE_DIR, "cnn_model.h5")
-model = load_model(MODEL_PATH)
+model = load_model(MODEL_PATH, compile=False)
 
 # Configure Upload Folder
 UPLOAD_FOLDER = os.path.join(BASE_DIR, "static", "uploads")
