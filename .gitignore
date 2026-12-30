@@ -1,0 +1,16 @@
+# Training datasets
+*.jpg
+*.jpeg
+*.png
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Virtual environment
+venv/
+.venv/
+
+# Uploaded images
+Frontend/static/uploads/*
+Backend/static/uploads/*
