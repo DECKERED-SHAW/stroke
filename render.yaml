@@ -1,7 +1,6 @@
-
 services:
   - type: web
     name: stroke-detection
     runtime: python
     buildCommand: pip install -r requirements.txt
-    startCommand: gunicorn app:app
+    startCommand: gunicorn Frontend.app:app
