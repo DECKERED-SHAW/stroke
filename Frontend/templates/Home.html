@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Brain Stroke Prediction</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Arial', sans-serif;
+        }
+
+        body {
+            background: url('/static/7.jpg') no-repeat center center fixed;
+            background-size: cover;
+            color: #f7efef;
+            text-align: center;
+        }
+
+        .overlay {
+            position: absolute;
+            top: 50;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.6);
+        }
+
+        .navbar {
+            position: fixed;
+            width: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            padding: 15px 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 900;
+        }
+
+        .navbar h1 {
+            font-size: 2rem;
+        }
+
+        .navbar a {
+            color: #fff;
+            text-decoration: none;
+            margin-left: 20px;
+            font-size: 1.1rem;
+            transition: color 0.3s ease;
+        }
+
+        .navbar a:hover {
+            color: #e20e0e;
+            border-radius: 5px;
+        }
+
+        .hero {
+            position: relative;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 50px;
+        }
+
+        .content {
+            max-width: 800px;
+            position: absolute;
+            top: 60%;
+            transform: translateY(-50%);
+            z-index: 2;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+
+        p {
+            font-size: 1.2rem;
+            line-height: 1.6;
+            margin-bottom: 30px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 15px 30px;
+            background: #e80804;
+            color: rgb(250, 248, 248);
+            text-decoration: none;
+            font-size: 1.2rem;
+            border-radius: 8px;
+            transition: background 0.3s ease;
+        }
+
+        .btn:hover {
+            background: #e51603;
+        }
+
+        /* Box Layout */
+        .box-container {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin-top: 40px;
+        }
+
+        .box {
+            background: rgba(223, 52, 52, 0.2);
+            padding:10px;
+            border-radius: 20px;
+            width: 50%;
+            min-width: 350px;
+            backdrop-filter: blur(10px);
+        }
+
+        .box h2 {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+        }
+
+        .box p {
+            font-size: 1rem;
+            line-height: 1.5;
+        }
+
+        @media (max-width: 768px) 
+            .box-container {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .box {
+                width: 80%;
+
+
+
+        }
+    </style>
+</head>
+<body>
+
+    <div class="navbar">
+        <h1>Brain Stroke Detection</h1>
+        <div>
+            <a href="/login">Login</a>
+            <a href="/signup">Signup</a>
+        </div>
+    </div>
+
+    <div class="hero">
+        <div class="content">
+            <h1>Welcome to Brain Stroke Detection Using Deep Learning</h1>
+            <p>Our AI-powered deep learning system analyzes key health factors like age, blood pressure, and cholesterol to predict stroke risk with high accuracy. Using advanced machine learning algorithms, it provides quick and reliable assessments, enabling early intervention and better healthcare decisions.</p>
+            <a href="/index" class="btn">Start Detection</a>
+
+            <div class="box-container">
+                <div class="box">
+                    <h2>Why Brain Stroke Detection?</h2>
+                    <p>A stroke disrupts brain blood flow, risking damage or death. Our AI-driven system uses deep learning to assess stroke risk accurately, enabling early detection and proactive healthcare decisions.</p>
+                </div>
+                <div class="box">
+                    <h2>How It Works?</h2>
+                    <p> Enter health details, let our AI analyze stroke risk, and receive instant predictions with preventive insights</p>
+                </div>
+                <div class="box">
+                    <h2>Key Features</h2>
+                    <p> Enter your health details like age, blood pressure, and lifestyle factors. Our AI model analyzes the data to assess stroke risk, providing quick results with preventive insights.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>

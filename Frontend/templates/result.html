@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detection Result</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <style>
+        body {
+            text-align: center;
+            font-family: Arial, sans-serif;
+            background: url("{{ url_for('static', filename='13.jpg') }}") no-repeat center center fixed;
+            background-size: cover;
+            padding: 30px;
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            flex-direction: column;
+        }
+
+        /* Navigation Bar */
+        .navbar {
+            width: 98%;
+            position: absolute;
+            top: 0;
+            left: 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(0, 0, 0, 0.8);
+            padding: 15px 30px;
+            font-size: 25px;
+            font-weight: bold;
+        }
+
+        .navbar a {
+            color: white;
+            text-decoration: none;
+            margin: 0 15px;
+        }
+
+        .navbar a:hover {
+            color: #ffcc00;
+        }
+
+        .container {
+            background: rgba(0, 0, 0, 0.7);
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            color: white;
+            max-width: 800px;
+            margin-top: 80px; /* To prevent overlap with navbar */
+        }
+
+        .image-container {
+            flex: 1;
+        }
+
+        .result-container {
+            flex: 1;
+            text-align: left;
+        }
+
+        img {
+            border-radius: 10px;
+            border: 3px solid white;
+            max-width: 100%;
+            height: auto;
+        }
+
+        .highlight {
+            color: #ffcc00;
+            font-weight: bold;
+        }
+
+        .btn {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 10px 20px;
+            background: #ffcc00;
+            color: black;
+            text-decoration: none;
+            border-radius: 5px;
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        .btn:hover {
+            background: #f70606;
+        }
+
+        ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        li {
+            font-size: 16px;
+            padding: 5px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation Bar -->
+    <div class="navbar">
+        <div class="left">
+            <a href="#">Brain Stroke Detection</a>
+        </div>
+        <div class="right">
+            <a href="{{ url_for('index') }}">Detection</a>
+            <a href="{{ url_for('logout') }}">Logout</a>
+        </div>
+    </div>
+
+    <div class="container">
+        <!-- Left Side - Image -->
+        <div class="image-container">
+            <img src="{{ filepath }}" alt="Uploaded Image" width="300px">
+        </div>
+
+        <!-- Right Side - Detection Results -->
+        <div class="result-container">
+            <h1>Detection Result</h1>
+            <h2>Detection Class: <span class="highlight">{{ class_label }}</span></h2>
+            <h3>Confidence Score: <span class="highlight">{{ confidence }}%</span></h3>
+
+            <h3>Class Probabilities:</h3>
+            <ul>
+                {% for prob in probabilities %}
+                    <li>{{ loop.index0 }}: {{ prob | round(4) }}</li>
+                {% endfor %}
+            </ul>
+
+            <!-- Upload Another Image -->
+            <a href="{{ url_for('index') }}" class="btn">Upload Another Image</a>
+        </div>
+    </div>
+
+</body>
+</html>

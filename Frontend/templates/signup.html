@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Signup | Brain Stroke Detection</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: url('/static/10.jpg') no-repeat center center fixed;
+            background-size: cover;
+            display: flex;
+            justify-content: flex-start; /* Align box to the left */
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            padding-left: 80px; /* Adjust spacing from the left */
+        }
+        .container {
+            background: rgba(205, 201, 201, 0.9);
+            padding: 40px; /* Increased padding */
+            box-shadow: 0px 0px 20px rgb(8, 8, 8);
+            border-radius: 12px;
+            width: 600px; /* Increased width */
+            text-align: center;
+        }
+        h2 {
+           margin-bottom: 30px;
+           color: #0e0d0d;
+           font-size: 28px; /* Larger font */
+        }
+        input {
+            width: 98%;
+            padding: 15px; /* Larger input fields */
+            margin: 15px 0;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            font-size: 18px; /* Increased font size */
+        }
+        button {
+            width: 100%;
+            padding: 15px;
+            background: #a72828;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 20px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        button:hover {
+            background: #e40808;
+        }
+        .flash-message {
+            color: red;
+            margin-bottom: 15px;
+            font-size: 18px;
+        }
+        .login-link {
+            margin-top: 25px;
+            font-size: 18px;
+        }
+        .login-link a {
+            color: #f90707;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        .login-link a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h2>Sign Up</h2>
+
+        <!-- Flash Messages -->
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <p class="flash-message">{{ message }}</p>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        <form action="{{ url_for('signup') }}" method="POST">
+            <input type="text" name="username" placeholder="Enter Username" required>
+            <input type="email" name="email" placeholder="Enter Email" required>
+            <input type="password" name="password" placeholder="Enter Password" required>
+            <button type="submit">Sign Up</button>
+        </form>
+
+        <div class="login-link">
+            Already have an account? <a href="{{ url_for('login') }}">Login</a>
+        </div>
+    </div>
+
+</body>
+</html>
