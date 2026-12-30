@@ -1,6 +1,5 @@
-
 Flask
-numpy
-tensorflow
+numpy<2
+tensorflow==2.15.1
 Pillow
 gunicorn
