@@ -1,27 +1,21 @@
 
 from flask import Flask, render_template, request, redirect, url_for, flash, session
 import numpy as np
+import tensorflow as tf
 from tensorflow.keras.models import load_model
 from tensorflow.keras.preprocessing import image
 from werkzeug.utils import secure_filename
 import os
 
-# Project directories
-BASE_DIR = os.path.dirname(os.path.abspath(__file__))
-PROJECT_DIR = os.path.dirname(BASE_DIR)
-
 # Initialize Flask App
-app = Flask(
-    __name__,
-    template_folder=os.path.join(BASE_DIR, "templates"),
-    static_folder=os.path.join(BASE_DIR, "static")
-)
-
+app = Flask(__name__)
 app.secret_key = os.environ.get("SECRET_KEY", "your_secret_key")
 
-# Load CNN Model from Backend folder
-MODEL_PATH = os.path.join(PROJECT_DIR, "Backend", "cnn_model.h5")
+# Original model path
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+MODEL_PATH = os.path.join(BASE_DIR, "cnn_model.h5")
 
+# Load CNN Model
 if not os.path.exists(MODEL_PATH):
     raise FileNotFoundError(f"CNN model not found: {MODEL_PATH}")
 
@@ -31,8 +25,6 @@ model = load_model(MODEL_PATH, compile=False)
 UPLOAD_FOLDER = os.path.join(BASE_DIR, "static", "uploads")
 app.config["UPLOAD_FOLDER"] = UPLOAD_FOLDER
 os.makedirs(UPLOAD_FOLDER, exist_ok=True)
-
-app.config["MAX_CONTENT_LENGTH"] = 10 * 1024 * 1024
 
 # Allowed image extensions
 ALLOWED_EXTENSIONS = {"png", "jpg", "jpeg"}
@@ -48,7 +40,6 @@ CLASS_LABELS = [
 ]
 
 
-# Check allowed file extensions
 def allowed_file(filename):
     return (
         "." in filename
@@ -66,15 +57,11 @@ def home():
 @app.route("/signup", methods=["GET", "POST"])
 def signup():
     if request.method == "POST":
-        username = request.form.get("username", "").strip()
-        password = request.form.get("password", "")
+        username = request.form["username"]
+        password = request.form["password"]
 
-        if not username or not password:
-            flash("Please enter username and password.", "danger")
-
-        elif username in users:
+        if username in users:
             flash("Username already exists!", "danger")
-
         else:
             users[username] = password
             flash("Signup successful! Please log in.", "success")
@@ -87,15 +74,15 @@ def signup():
 @app.route("/login", methods=["GET", "POST"])
 def login():
     if request.method == "POST":
-        username = request.form.get("username", "").strip()
-        password = request.form.get("password", "")
+        username = request.form["username"]
+        password = request.form["password"]
 
         if username in users and users[username] == password:
             session["user"] = username
             flash("Login successful!", "success")
             return redirect(url_for("index"))
-
-        flash("Invalid credentials, please try again.", "danger")
+        else:
+            flash("Invalid credentials, please try again.", "danger")
 
     return render_template("login.html")
 
@@ -108,7 +95,7 @@ def logout():
     return redirect(url_for("home"))
 
 
-# Index: File Upload and Prediction
+# Index: File Upload & Prediction
 @app.route("/index", methods=["GET", "POST"])
 def index():
 
@@ -134,27 +121,25 @@ def index():
 
         filename = secure_filename(file.filename)
 
-        filepath = os.path.join(UPLOAD_FOLDER, filename)
+        filepath = os.path.join(
+            app.config["UPLOAD_FOLDER"], filename
+        )
+
+        file.save(filepath)
 
         try:
-            file.save(filepath)
-
             class_label, confidence, probabilities = predict_image(filepath)
 
             return render_template(
                 "result.html",
-                filepath=url_for(
-                    "static",
-                    filename="uploads/" + filename
-                ),
+                filepath=url_for("static", filename="uploads/" + filename),
                 class_label=class_label,
                 confidence=confidence,
                 probabilities=probabilities
             )
 
         except Exception as e:
-            app.logger.exception("Image prediction failed")
-            flash("Unable to process image. Please try another image.", "danger")
+            flash("Error processing image: " + str(e), "danger")
             return redirect(url_for("index"))
 
     return render_template("index.html")
@@ -176,14 +161,9 @@ def predict_image(img_path, target_size=(224, 224)):
     prediction = model.predict(img_array, verbose=0)
 
     class_index = int(np.argmax(prediction))
-
-    if len(CLASS_LABELS) != prediction.shape[-1]:
-        raise ValueError("Model output does not match the number of class labels.")
-
     class_label = CLASS_LABELS[class_index]
 
     confidence = round(float(np.max(prediction)) * 100, 2)
-
     probabilities = prediction[0].tolist()
 
     return class_label, confidence, probabilities
